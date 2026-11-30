@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Тексти колядок — Родинне Різдво">
 <meta property="og:description" content="Співаймо разом: тексти колядок і щедрівок.">
-<meta property="og:image" content="https://rodynnerizdvo.com/koliadky/og.jpg">
+<meta property="og:image" content="https://rodynnerizdvo.com/koliadky/og.jpg?v=2">
 <meta property="og:url" content="https://rodynnerizdvo.com/koliadky/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2a0204">
@@ -71,7 +71,7 @@
 <script>
   // Each song: slug (its link is /koliadky/#slug), title, chorus sung after every verse, verses, closing line.
   const SONGS = [
-    { slug: 'hazyain', title: 'А чи дома пан хазяїн',
+    { slug: 'khaziain', title: 'А чи дома пан хазяїн',
       chorus: 'Щедрий вечір, та й добрий вечір,\nДобрим людям та й на весь вечір!',
       verses: ['А чи дома, дома пан хазяїн?', 'А я знаю, що він вдома.', 'А він сидить в кінці столу.',
         'А на ньому шуба люба.', 'А на шубі поясочок.', 'А на поясочку калиточка.',
@@ -111,8 +111,11 @@
   }
 
   // sections carry no id, so switching via the hash never makes the page jump
+  // links already shared or typed differently keep working
+  const ALIASES = { hazyain: 'khaziain', khaziayin: 'khaziain' };
   function show() {
-    const slug = SONGS.some(s => '#' + s.slug === location.hash) ? location.hash.slice(1) : SONGS[0].slug;
+    const h = location.hash.slice(1), want = ALIASES[h] || h;
+    const slug = SONGS.some(s => s.slug === want) ? want : SONGS[0].slug;
     for (const sec of box.children) sec.hidden = sec.dataset.slug !== slug;
     for (const a of nav.children) a.setAttribute('aria-current', a.hash === '#' + slug);
     const t = SONGS.find(s => s.slug === slug).title;
