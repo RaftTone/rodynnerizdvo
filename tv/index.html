@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Родинне Різдво — екран</title>
+<link rel="icon" href="../assets/star.webp">
+<style>
+  html, body { margin: 0; height: 100%; background: #2a0204; overflow: hidden; cursor: none; }
+  video { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+</style>
+</head>
+<body>
+<!-- 10 s seamless loop made by робоче/tv_anim.py; click or any key goes fullscreen -->
+<video id="v" autoplay muted loop playsinline poster="poster.jpg"></video>
+<script>
+  const v = document.getElementById('v');
+  // full 4K only for screens that actually have it; TV browsers often stutter on 4K
+  v.src = screen.width * devicePixelRatio > 2000 ? 'koliadky.mp4' : 'koliadky-1080.mp4';
+  const full = () => document.fullscreenElement || document.documentElement.requestFullscreen?.().catch(() => {});
+  addEventListener('click', full); addEventListener('keydown', full);
+  v.play().catch(() => {});
+</script>
+</body>
+</html>
