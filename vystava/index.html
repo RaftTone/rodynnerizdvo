@@ -44,28 +44,24 @@
   main {
     position: relative; z-index: 1;
     max-width: 560px; margin: 0 auto;
-    padding: clamp(28px, 6vw, 64px) 24px 56px;
-    display: flex; flex-direction: column; gap: clamp(24px, 4vh, 34px);
+    padding: clamp(22px, 5vw, 56px) 22px 44px;
+    display: flex; flex-direction: column; gap: clamp(18px, 3vh, 28px);
   }
 
   h1 { line-height: 0; }
-  h1 img { width: min(72%, 340px); height: auto; }
-  .theme { font: italic 600 clamp(30px, 7vw, 40px)/1.1 "Cormorant Garamond", serif; color: var(--gold); margin-top: -6px; }
-  .intro p + p { margin-top: .9em; }
-  .intro .last { font: italic 500 clamp(22px, 5vw, 26px)/1.3 "Cormorant Garamond", serif; }
+  h1 img { width: min(52%, 300px); height: auto; }
+  .theme { font: italic 600 clamp(28px, 7vw, 40px)/1.1 "Cormorant Garamond", serif; color: var(--gold); margin-top: -8px; }
+  .intro { font-size: 15.5px; line-height: 1.55; }
+  .intro p + p { margin-top: .7em; }
+  .intro .last { font: italic 500 clamp(21px, 5vw, 26px)/1.25 "Cormorant Garamond", serif; }
 
-  section { border-top: 1px solid var(--line); padding-top: clamp(20px, 3vh, 28px); }
+  section { border-top: 1px solid var(--line); padding-top: clamp(14px, 2.4vh, 26px); }
   .label { font: italic 500 19px/1.3 "Cormorant Garamond", serif; color: var(--muted); margin-bottom: 10px; }
 
-  .before { display: grid; grid-template-columns: 1fr clamp(116px, 34vw, 170px); gap: 4px 20px; align-items: start; }
-  .before .label { grid-column: 1 / -1; }
-  .before figure { grid-row: 2; grid-column: 2; }
-  .before .enjoy { grid-column: 1 / -1; }
-  .before figure img { display: block; width: 100%; height: auto; border-radius: 14px; }
-  .enjoy { font: italic 600 clamp(28px, 6vw, 34px)/1.15 "Cormorant Garamond", serif; color: var(--gold); margin-top: 18px; }
-  .credit { font-size: 12px; line-height: 1.4; color: var(--muted); margin-top: 6px; }
+  .label { margin-bottom: 6px; }
+  .enjoy { font: italic 600 clamp(26px, 6vw, 32px)/1.15 "Cormorant Garamond", serif; color: var(--gold); margin: 8px 0 14px; }
 
-  .listen h2 { font: italic 600 clamp(26px, 6vw, 34px)/1.15 "Cormorant Garamond", serif; margin-bottom: 18px; }
+  .listen h2 { font: italic 600 clamp(22px, 5.4vw, 28px)/1.2 "Cormorant Garamond", serif; margin-bottom: 12px; }
   .player { display: flex; align-items: center; gap: 18px; }
   /* gold ring like the song buttons on /koliadky; filled while playing */
   #play {
@@ -131,17 +127,10 @@
     <p class="last">Можливо, саме зараз час зібрати власне Різдво.</p>
   </div>
 
-  <section class="before rise" style="animation-delay:1.3s" aria-label="Перед початком вистави">
+  <section class="listen rise" style="animation-delay:1.3s" aria-labelledby="listen-title">
     <p class="label">Перед початком вистави</p>
     <p>Вдягайте навушники та перевірте, чи є поруч із вами червона коробка. Вона знадобиться вам під час прослуховування вистави.</p>
-    <figure>
-      <img src="box.jpg" alt="Рука розв'язує бант на червоній подарунковій коробці" width="360" height="470">
-      <figcaption class="credit">Ілюстрація Юлії Лишанець з книги «Родинне Різдво для всіх»</figcaption>
-    </figure>
     <p class="enjoy">І насолоджуйтеся!</p>
-  </section>
-
-  <section class="listen rise" style="animation-delay:1.5s" aria-labelledby="listen-title">
     <h2 id="listen-title">Прослухати імерсивну виставу «Родинне Різдво»</h2>
     <div class="player" id="player">
       <button id="play" type="button" aria-label="Слухати">
@@ -158,7 +147,7 @@
     <audio id="audio" src="vystava.mp3" preload="metadata"></audio>
   </section>
 
-  <footer class="rise" style="animation-delay:1.7s">
+  <footer class="rise" style="animation-delay:1.5s">
     <p>Проєкт Фундації Катерини Осадчої</p>
     <nav aria-label="Посилання">
       <a href="/">rodynnerizdvo.com</a>
