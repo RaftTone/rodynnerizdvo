@@ -80,6 +80,10 @@
   .caption .ch { font: italic 500 19px/1.3 "Cormorant Garamond", serif; transition: opacity .6s; }
   .caption .credit { font-size: 12px; color: var(--muted); margin-top: 2px; }
   .hint { position: absolute; top: 2%; right: 0; transition: opacity 1s; }
+  .hint svg { display: none; width: 16px; fill: none; stroke: var(--gold); stroke-linecap: round; stroke-linejoin: round; animation: nudge 1.8s 2.5s ease-in-out 6; }
+  .hint svg:last-child { transform: scaleX(-1); animation-name: nudge-right; }
+  @keyframes nudge { 50% { translate: -5px 0; } }
+  @keyframes nudge-right { 50% { translate: 5px 0; } }
 
   /* entrance: text rises in, the calligraphy is "written" left to right */
   .rise { opacity: 0; transform: translateY(14px); animation: rise 1s cubic-bezier(.2, .7, .2, 1) forwards; }
@@ -100,10 +104,14 @@
     .fund { order: 1; } h1 { order: 2; } .theme { order: 3; } .stage { order: 4; position: relative; top: 0; align-self: auto; margin: -8px -8px 0; }
     .book { order: 5; } footer { order: 6; }
     h1 img { width: min(72%, 330px); }
-    .hint, .caption { display: none; }
+    .caption { display: none; }
+    .stage { display: flex; flex-direction: column; }
+    .hint { order: -1; position: static; display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 17px; }
+    .hint svg { display: block; }
   }
   @media (prefers-reduced-motion: reduce) {
     .rise { animation: none; opacity: 1; transform: none; }
+    .hint svg { animation: none; }
     h1 img { animation: none; -webkit-mask: none; mask: none; }
   }
 </style>
@@ -119,7 +127,7 @@
     <button id="spin" type="button" aria-label="Крутнути зірку і показати наступну ілюстрацію з книги">
       <canvas id="star"></canvas>
     </button>
-    <p class="hint" aria-hidden="true">Крутніть зірку</p>
+    <p class="hint" aria-hidden="true"><svg viewBox="0 0 16 10"><path d="M15 8C11.5 2.5 5 2.5 1.5 7.5M1.5 3v4.5H6"/></svg>Крутніть зірку<svg viewBox="0 0 16 10"><path d="M15 8C11.5 2.5 5 2.5 1.5 7.5M1.5 3v4.5H6"/></svg></p>
     <div class="caption" aria-live="polite">
       <p class="ch" id="chapter">&nbsp;</p>
       <p class="credit">Ілюстрації Юлії Лишанець з книги «Родинне Різдво для всіх»</p>
@@ -261,7 +269,7 @@
     const dt = Math.max(now - drag.t, 8) / 1000;
     theta += da; spinV = spinV * .4 + (da / dt) * .6;
     drag.a = a; drag.t = now; drag.moved += Math.hypot(e.clientX - drag.x, e.clientY - drag.y); drag.x = e.clientX; drag.y = e.clientY;
-    hint.style.opacity = 0;
+    if (drag.moved > 20) hint.style.opacity = 0; // a real spin, not the start of a scroll
   });
   const endDrag = () => { if (drag && drag.moved < 6) showNext(); drag = null; };
   spinBtn.addEventListener('pointerup', endDrag);
