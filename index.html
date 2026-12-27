@@ -363,6 +363,19 @@
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+
+  /* ---------- the host caches pages for 10 min: if a newer version is live, reload once ---------- */
+  async function freshen() {
+    try {
+      const v = (await fetch(location.pathname, { method: 'HEAD', cache: 'no-store' })).headers.get('last-modified');
+      if (!v || new Date(v) - new Date(document.lastModified) < 1000 || sessionStorage.fresh === v) return;
+      sessionStorage.fresh = v; // one reload per version, so a lagging CDN node cannot loop it
+      await fetch(location.pathname, { cache: 'reload' });
+      location.reload();
+    } catch {} // offline or storage blocked: keep the page as it is
+  }
+  freshen();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) freshen(); });
 })();
 </script>
 </body>
